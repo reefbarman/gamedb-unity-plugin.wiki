@@ -1,4 +1,5 @@
-#Google Sheets Import/Export
+# Google Sheets Import/Export
+(Pro version only)
 
 ## Overview
 The GameDB (Pro) plugin supports importing and exporting from/to google sheets via a self-hosted web app. 
