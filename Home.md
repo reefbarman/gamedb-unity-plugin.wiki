@@ -1,5 +1,12 @@
 # User Guide
 
+## Table of Contents
+* [Overview](#Overview)
+* [Getting Started](#Getting-Started)
+* [Editing in-game](#Editing-in-game)
+* [Data Types](#Data-Types)
+* 
+
 ## Overview
 GameDB is a Unity Plugin that provides an easy to use and powerful game and meta data editor. With this asset your scripts no longer have to use hard-coded references and instead can refer to your database for lists of values, files, prefabs, and other data types. GameDB is designed to produce JSON and associated classes to load and access this data easily within a game. It supports many data types, relationships between tables and hot-reloading to make working with game data easy and intuitive.
 
@@ -28,4 +35,74 @@ Once you are happy with the data you have entered you can save the gameDB by cli
  
 Next to use the data in your game you need to export the C# classes that will allow you to access the data. To do this click _Generate Classes_ and select where to export the classes. This will generate C# classes that will provide easy and strongly typed access to your data.
 
+## Usage In Game
+You are free to use the json data however you like but the GameDB plugin generates code based on your data schema that provides an easy way to integrate the data with your game.
+ 
+When you click _Generate Classes_ this will generate code in the selected location that provide access to the data. Each of the classes will be namespaced with a name like GameDB{SCOPE_NAME_HERE} for example: GameDBMain. These are auto-generated classes and hand editing of the files is generally not recommended.
+ 
+The main class that represents your game data is the GameDB class. This class will load the json, deserialize it and provide access to each of the loaded tables. The GameDB class also has a OnDBLoaded event that is triggered when the data is loaded.
+ 
+An example of loading the game data:
+
+    using GameDBMain;
+    using UnityEngine;
+
+    public class Test : MonoBehaviour 
+    {
+        void Start () 
+        {
+            //A name is given when instantiating to identify the gameDB when editing during play
+            GameDB gameDb = new GameDB("MyGameDB");
+            gameDb.OnDBLoaded = delegate() {
+                //Access game data here once the DB is loaded
+            };
+
+            //Load the json from the resources folder
+            gameDb.Load("GameDBs/gameDB");
+        }
+    }
+
+A few classes are then created for each of the tables defined in your game data. There is a Table, Schema and Row class. Normally prefixed with the table name for example MyDataTable.cs, MyDataSchema.cs and MyData.cs. The Table class provides accessors for getting a particular row by Key or getting all the rows as a dictionary. The Schema class provides static accessors for the table name, field names and keys in the table. Lastly the Row class represents a particular row in your table and provides accessors for each field in the data.
+ 
+An example of accessing data:
+
+    gameDb.OnDBLoaded = delegate() {
+        //Access game data here once the DB is loaded
+        var shipPart = gameDb.ShipPartsTable.GetByKey(ShipPartsSchema.KeyWing);
+
+        Debug.Log(shipPart.CostVal);
+
+        foreach (var loot in gameDb.LootTable.GetRows()) 
+        {
+            Debug.Log(loot.Value.NameVal);
+        }
+    };
+
+## Editing in-game
+The gameDB can be edited while in game and hot-reloaded so you can balance while playing the game. If you have the GameDB Editor window opened when you are playing the game you can load one of the gameDBs you have loaded in the game by selecting the gameDB by its name in the _Runtime GameDB_ dropdown, then selecting the base gameDB it was loaded from in the _Base GameD_B dropdown then clicking _Load GameDB_. 
+ 
+This will load the gameDB that is in memory in the game and allow you to edit it and then cause the data to reload in-game by clicking the _Reload In-Game_ button. This will cause the OnDBLoaded event to be triggered on the gameDB in the game and when this happens your game code can react to the change in anyway it likes (see advanced topics for working with hot reloading).
+ 
+The game data you edit while playing the game won’t be saved back to the json until you click the _Save GameDB_ button, meaning you can experiment with changes while the game is running then if you stop playing the game without saving the gameDB those changes will be discarded.
+
+## Data Types
+Currently the GameDB plugin supports the following data types:
+ 
+* String
+* Int32
+* Float
+* Bool
+* Enums
+    - Enums are imported from game code and can be selected as a type. Then when setting data for the field a drop down is given of the enum members that can be selected.
+* Prefabs
+    - Prefabs can be imported from the project and when settings data a drop down of imported prefabs will be available.
+    - Prefabs must be imported from a resources folder as they are loaded via Resource.Load when accessed in game.
+    - There are two accessors added into the generated Row class for each prefab field; one returning the path of the prefab and another returning the UnityEngine.Object representing the prefab.
+* Table References
+    - Fields can be a reference to another table within the gameDB. Then when setting data for the field a drop down is given with the keys of the referenced table
+    - There are two accessors added into the generated Row class for each Table Reference field; one return the string key of the entry and the other an instance of the row referenced.
+
+_Arrays_
+
+All the above data types can be stored as arrays. To modify the values of an array click on the [E] button next to the field and a popup will show allowing you to modify the size of the array and enter values for each index.
 
