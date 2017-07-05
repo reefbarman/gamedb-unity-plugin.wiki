@@ -14,6 +14,20 @@ The data uploaded and downloaded from the server is both compressed and encrypte
 ### Server
 The provided server is easily built and deployed as it comes with build scripts and a docker file. Extra work will be required to integrate it with pre-existing infrastructure but deployment won't be covered here, though I can be contacted to discuss options of providing support to help you deploy the server (This will be charged extra to the price of the plugin)
 
+The server was built using golang version go1.8.3. While earlier or later versions are likely to work just fine, I suggest you use the recommended version to avoid any issues.
 
+Some prerequisite software will need to be installed:
+
+* golang 1.8.3 <https://golang.org/dl/>
+* glide <https://github.com/Masterminds/glide>
+* docker <https://www.docker.com/>
+
+Within the _Assets/Plugin/GameDBLibary_ folder is a _server.zip_ that you should extract to your go workspace <https://golang.org/doc/install>.
+
+You will then need to in the root of the server directory run the command `glide install` this will download and install all the required dependencies for the server. 
+
+After this has been completed you can proceed to build the server by running `./build.sh`. This will compile the executable and build a docker image ready to deploy or test.
+
+Before testing the server a configuration file needs to be defined see configuration section below
 
 ### GameDB Plugin
