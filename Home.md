@@ -1,10 +1,10 @@
 # User Guide
 
 ## Table of Contents
-* [Overview](#Overview)
-* [Getting Started](#Getting-Started)
-* [Editing in-game](#Editing-in-game)
-* [Data Types](#Data-Types)
+* [Overview](#overview)
+* [Getting Started](#getting-started)
+* [Editing in-game](#editing-in-game)
+* [Data Types](#data-types)
 * 
 
 ## Overview
