@@ -5,7 +5,12 @@
 * [Getting Started](#getting-started)
 * [Editing in-game](#editing-in-game)
 * [Data Types](#data-types)
-* 
+* [Advanced Usage](#advanced-usage)
+    - [Add an existing gameDB](#add-an-existing-gamedb)
+    - [Importing Prefabs](#importing-prefabs)
+    - [Hot Reloading](#hot-reloading)
+    - [Settings](#settings)
+* [Roadmap](#roadmap)
 
 ## Overview
 GameDB is a Unity Plugin that provides an easy to use and powerful game and meta data editor. With this asset your scripts no longer have to use hard-coded references and instead can refer to your database for lists of values, files, prefabs, and other data types. GameDB is designed to produce JSON and associated classes to load and access this data easily within a game. It supports many data types, relationships between tables and hot-reloading to make working with game data easy and intuitive.
@@ -106,3 +111,21 @@ _Arrays_
 
 All the above data types can be stored as arrays. To modify the values of an array click on the [E] button next to the field and a popup will show allowing you to modify the size of the array and enter values for each index.
 
+## Advanced Usage
+### Add an existing gameDB
+If you have a gameDB from another project or being migrated from somewhere else (or the settings have been reset) you can load this by clicking on the _Add Existing GameDB_ button. Make sure that both the .json and .schema.json files are in the same location together.
+
+### Importing Prefabs & Enums
+To import prefabs & enums you will need to click on the _Configuration_ Tab at the top of the editor window and expand the _Imported Prefabs_ or _Imported Enums_ section. From here you can import and remove any prefab/enum you want.
+
+### Hot Reloading
+To support editing the data while playing or support updates of the game data from a server while the client is running. The GameDB has a OnDBLoaded event that is triggered when data has be Imported or Reimported.
+ 
+Generally data shouldn’t be directly referenced from the gameDB due to overhead with runtime conversions of types (and loading prefabs for the prefab type). Best practice is to cache the values from the gameDB into your game classes for further access.
+
+This means that when the OnDBLoaded event is triggered again you will need to likely re-cache any data you accessed as well as reloading any systems that rely on this data.
+
+This is quite different to how serialised fields work but it allows consistent and deliberate work flows when dealing with data edited at run-time or live updating from a server for example.
+ 
+### Settings
+The GameDB editor creates a GameDBEditor.settings file in the same location as the plugin under the Editor folder. This file is a JSON file representing the settings that represent your workspace. This can be edited by hand in the event of settings causing any issue. This file contains the paths of the loaded gameDBs, the export path for C# classes and paths to any imported items, plus more.
