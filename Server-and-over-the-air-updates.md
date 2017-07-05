@@ -28,6 +28,10 @@ You will then need to in the root of the server directory run the command `glide
 
 After this has been completed you can proceed to build the server by running `./build.sh`. This will compile the executable and build a docker image ready to deploy or test.
 
-Before testing the server a configuration file needs to be defined see configuration section below
+**TODO DYNAMO DB TABLE SETTINGS**
+
+Before testing the server a configuration file needs to be defined see configuration section below **TODO**
+
+Once you have a _conf.yaml_ that suits your needs then you can start the docker container for testing by running `docker run --v ./conf.yaml:/app/conf.yaml **TODO GET ACTUAL COMMAND**`
 
 ### GameDB Plugin
