@@ -1,9 +1,11 @@
 # WIP: API Reference
 
+* [Generated Classes](#generated-classes)
 * [GameDBLibrary](#gamedblibrary)
     - [BinaryGameDB](#binarygamedb)
     - [JsonPatch](#jsonpatch)
-* [Generated Classes](#generated-classes)
+
+## Generated Classes
 
 ## GameDBLibrary
 
@@ -39,4 +41,3 @@ The JsonPath class is provided as a utility for working with json files in the J
 > ***@return string*** - A patched json string
 
 ***string Patch(string originalJson, string patchJson)***
-## Generated Classes
