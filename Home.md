@@ -97,15 +97,15 @@ Currently the GameDB plugin supports the following data types:
 * Int32
 * Float
 * Bool
-* Enums
-    - Enums are imported from game code and can be selected as a type. Then when setting data for the field a drop down is given of the enum members that can be selected.
 * Prefabs
     - Prefabs can be imported from the project and when settings data a drop down of imported prefabs will be available.
     - Prefabs must be imported from a resources folder as they are loaded via Resource.Load when accessed in game.
     - There are two accessors added into the generated Row class for each prefab field; one returning the path of the prefab and another returning the UnityEngine.Object representing the prefab.
-* Table References
+* Enums (Pro version only)
+    - Enums are imported from game code and can be selected as a type. Then when setting data for the field a drop down is given of the enum members that can be selected.
+* Table References (Pro version only)
     - Fields can be a reference to another table within the gameDB. Then when setting data for the field a drop down is given with the keys of the referenced table
-    - There are two accessors added into the generated Row class for each Table Reference field; one return the string key of the entry and the other an instance of the row referenced.
+    - There are two accessors added into the generated Row class for each Table Reference field; one returns the string key of the entry and the other an instance of the row referenced.
 
 _Arrays_
 
