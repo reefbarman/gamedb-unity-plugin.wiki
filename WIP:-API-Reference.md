@@ -1,15 +1,54 @@
 # WIP: API Reference
 
 * [Generated Classes](#generated-classes)
+    - [GameDB](#gamedb-class)
 * [GameDBLibrary](#gamedblibrary)
-    - [BinaryGameDB](#binarygamedb)
-    - [JsonPatch](#jsonpatch)
+    - [BinaryGameDB](#binarygamedb-class)
+    - [JsonPatch](#jsonpatch-class)
 
 ## Generated Classes
 
+### GameDB Class
+The GameDB class is the top level class providing access to the data within your gameDB. It provides accessors for each table defined as well as various convenience methods for loading the data at runtime.
+
+> Load will take a path to a TextAsset in a Unity Resources folder and load the gameDB from that.  
+> ***@param string path*** - A path to a TextAsset in a Unity Resources folder  
+> ***@return bool*** - true/false for whether the gameDB was loaded successfully  
+
+***bool Load(string path)***
+
+> LoadBinary will take a path to a TextAsset saved as .bytes in a Unity Resources folder and load the gameDB from that.  
+> ***(Pro version only)***  
+> ***@param string path*** - A path to a Binary TextAsset in a Unity Resources folder.  
+> ***@param string key*** - A string representing a strong key to use for decryption, it should be the same used to create the blob.  
+> ***@param string salt*** - A string representing a strong salt to use for decryption, it should be the same used to create the blob.  
+> ***@return bool*** - true/false for whether the gameDB was loaded successfully
+
+***bool LoadBinary(string path, string key, string salt)***
+
+> Import will take json string a load the gameDB from it.  
+> ***@param string jsonData*** - A string in json format.  
+> ***@return bool*** - true/false for whether the gameDB was loaded successfully  
+
+***bool Import(string jsonData)***
+
+> ImportFromServer will check the gameDB server for an update to the gameDB and download and load that otherwise it will try to load a cached version of an earlier download gameDB or one packaged with the app. (More info here) TODO
+> ***@param string serverHost*** - A string representing a URL to a gameDB server.  
+> ***@param string downloadHost*** - A string representing a URL to the download host to use.  
+> ***@param string gameDBPath*** - A path to a TextAsset in a Unity Resources folder.   
+> ***@param bool binary*** - true/false for whether the TextAsset is a binary gameDB.  
+> ***@param string tag*** - A string representing a tag to identify a particular iteration of a gameDB. Recommended value is a version string for the app or similar.   
+> ***@param string key*** - A string representing a strong key to use for decryption, it should be the same used to create the blob.  
+> ***@param string salt*** - A string representing a strong salt to use for decryption, it should be the same used to create the blob.  
+> ***@param string userID*** - (not in use) A string representing a userID used for A/B testing
+
+***void ImportFromServer(string serverHost, string downloadHost, string gameDBPath, bool binary, string tag, string key, string salt, string userID)***
+
+TableAccessors
+
 ## GameDBLibrary
 
-### BinaryGameDB Class
+### BinaryGameDB class
 The BinaryGameDB class is provided as a utility for working with binary blobs (more info here) TODO. This is provided to allow advanced handling of your data, on top of other methods provided.  
 ***(Pro version only)***
 
@@ -31,7 +70,7 @@ The BinaryGameDB class is provided as a utility for working with binary blobs (m
 
 ***
 
-### JsonPatch
+### JsonPatch class
 The JsonPath class is provided as a utility for working with json files in the JSON Patch format <http://jsonpatch.com/>. This will apply a patch to a json file in order to patch one json file in an attempt to transform it into another.  
 ***(Pro version only)***
 
