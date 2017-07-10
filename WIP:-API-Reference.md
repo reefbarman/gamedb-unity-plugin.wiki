@@ -79,6 +79,22 @@ A Row class is generated for each table in your gameDB. Named like {{TableName}}
 
 ***{{KeyType}} {{FieldName}}KeyVal*** (ie. public string LootKeyVal)
 
+> The second accessor for a Field of type _Table Reference_ provides the actual instance of the linked row.   
+> ***@return {{RowType}}*** - returns an instance of the linked row in the associated table.
+
+***{{RowType}} {{FieldName}}Val*** (ie. public Loot LootVal)
+
+> Field accessors for a Field of type _Prefab_ provide two different accessors to get the path value or a resource loaded instance of the prefab.  This accessor provides the path to the asset in the resources folder.  
+> ***@return string*** - returns a string representing the path to use when doing Resource.Load().
+
+***string {{FieldName}}PathVal*** (ie. public string AssetPathVal)
+
+> The second accessor for a Field of type _Prefab_ provides a Resource.Load()'ed UnityEngine.Object instance to the prefab.  
+***(Only available when generating classes for Unity)***  
+> ***@return UnityEngine.Object*** - returns an instance of the loaded prefab.
+
+***UnityEngine.Object {{FieldName}}Val*** (ie. public UnityEngine.Object AssetVal)
+
 ## GameDBLibrary
 
 ### BinaryGameDB class
