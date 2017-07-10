@@ -2,6 +2,8 @@
 
 * [Generated Classes](#generated-classes)
     - [GameDB](#gamedb-class)
+    - [Table](#table-class)
+    - [Row](#row-class)
 * [GameDBLibrary](#gamedblibrary)
     - [BinaryGameDB](#binarygamedb-class)
     - [JsonPatch](#jsonpatch-class)
@@ -11,11 +13,22 @@
 ### GameDB Class
 The GameDB class is the top level class providing access to the data within your gameDB. It provides accessors for each table defined as well as various convenience methods for loading the data at runtime.
 
+> The GameDB class has public properties for each of the tables within your gameDB. The accessors will provide an instance of the table class (see below for more info) for you table. This table class then provides the ability to get a row or the entire table to iterate over  
+> ***@return {{TableType}}*** - Returns an instance of a table of type _TableType_ ie. LootTable
+
+**{{TableType}} {{TableName}}Table** (ie. public LootTable LootTable)
+
 > Load will take a path to a TextAsset in a Unity Resources folder and load the gameDB from that.  
 > ***@param string path*** - A path to a TextAsset in a Unity Resources folder  
 > ***@return bool*** - true/false for whether the gameDB was loaded successfully  
 
 ***bool Load(string path)***
+
+> Import will take json string a load the gameDB from it.  
+> ***@param string jsonData*** - A string in json format.  
+> ***@return bool*** - true/false for whether the gameDB was loaded successfully  
+
+***bool Import(string jsonData)***
 
 > LoadBinary will take a path to a TextAsset saved as .bytes in a Unity Resources folder and load the gameDB from that.  
 > ***(Pro version only)***  
@@ -26,13 +39,8 @@ The GameDB class is the top level class providing access to the data within your
 
 ***bool LoadBinary(string path, string key, string salt)***
 
-> Import will take json string a load the gameDB from it.  
-> ***@param string jsonData*** - A string in json format.  
-> ***@return bool*** - true/false for whether the gameDB was loaded successfully  
-
-***bool Import(string jsonData)***
-
-> ImportFromServer will check the gameDB server for an update to the gameDB and download and load that otherwise it will try to load a cached version of an earlier download gameDB or one packaged with the app. (More info here) TODO
+> ImportFromServer will check the gameDB server for an update to the gameDB and download and load that otherwise it will try to load a cached version of an earlier download gameDB or one packaged with the app. (More info here) TODO  
+> ***(Pro version only)***  
 > ***@param string serverHost*** - A string representing a URL to a gameDB server.  
 > ***@param string downloadHost*** - A string representing a URL to the download host to use.  
 > ***@param string gameDBPath*** - A path to a TextAsset in a Unity Resources folder.   
@@ -44,7 +52,32 @@ The GameDB class is the top level class providing access to the data within your
 
 ***void ImportFromServer(string serverHost, string downloadHost, string gameDBPath, bool binary, string tag, string key, string salt, string userID)***
 
-TableAccessors
+### Table Class
+A Table class is generated for every table in your gameDB. These generally are name {{TableName}}Table ie. LootTable. The Table class provides accessors for the rows in the table.
+
+> GetByKey will take a key of the defined type such as a string and return an instances of the row (if found) matching that key.  
+> ***@param {{KeyType}} key*** - A key of the configured type, generally a string representing the key or table reference or an enum.  
+> ***@return {{RowType}}*** - returns an instance of the row or null if not found.  
+
+***{{RowType}} GetByKey({{KeyType}} key)*** (ie. public Loot GetByKey(string key))
+
+> GetRows will return a Dictionary keyed by KeyType and with values representing each of the rows in the table.  
+> ***@return Dictionary<string, {{RowType}}>*** - returns a dictionary representing the table  
+
+***Dictionary<string, {{RowType}}> GetRows()*** (ie. public Dictionary<string, Loot> GetRows())
+
+### Row Class
+A Row class is generated for each table in your gameDB. Named like {{TableName}} (ie. Loot) these provided accessors for every field contained within the table. A single instance of a Row class represents a single row in your table.
+
+> The field val accessor will return a value of a particular field in your table of the type defined when creating the field. Fields of type string, int, bool, float & enum will have an accessor like this.  
+> ***@return {{Type}}*** - returns the value for a particular field in the row  
+
+***{{Type}} {{FieldName}}Val*** (ie. public Days DayVal)
+
+> Field accessors for a Field of type _Table Reference_ provide two different accessors to get the raw key value or the linked row instances. This accessor return the key to the linked table.  
+> ***@return {{KeyType}}*** - returns a value of KeyType allowing you to do GetByKey lookups on the associated table.
+
+***{{KeyType}} {{FieldName}}KeyVal*** (ie. public string LootKeyVal)
 
 ## GameDBLibrary
 
