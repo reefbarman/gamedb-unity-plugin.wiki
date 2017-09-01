@@ -14,31 +14,63 @@
 ### GameDB Class
 The GameDB class is the top level class providing access to the data within your gameDB. It provides accessors for each table defined as well as various convenience methods for loading the data at runtime.
 
+#### Properties ####
+
 > The GameDB class has public properties for each of the tables within your gameDB. The accessors will provide an instance of the table class (see below for more info) for you table. This table class then provides the ability to get a row or the entire table to iterate over  
 > ***@return {{TableType}}*** - Returns an instance of a table of type _TableType_ ie. LootTable
 
-**{{TableType}} {{TableName}}Table** (ie. public LootTable LootTable)
+***{{TableType}} {{TableName}}Table*** *(ie. public LootTable LootTable)*
 
-> Load will take a path to a TextAsset in a Unity Resources folder and load the gameDB from that.  
-> ***@param string path*** - A path to a TextAsset in a Unity Resources folder  
-> ***@return bool*** - true/false for whether the gameDB was loaded successfully  
+> OnDBLoaded is a callback triggered whenever the gameDB has been loaded or imported. This includes from initial load/import, from reloading via the GameDB Editor Window or OTA&ast; (Over The Air) updates  
+> &ast; Pro version only
 
-***bool Load(string path)***
+***Action OnDBLoaded***
+
+> ScopeName is a string representing the Scope Name set when creating the gameDB  
+> ***@return string***
+
+***string ScopeName***
+
+> Name is a string representing the name given to the instantiated instance of this gameDB on construction  
+> ***@return string***
+
+***string Name***
+
+#### Methods ####
+
+> GameDB constructor  
+> ***@param string name*** - A string representing the name of this particular instance of the gameDB. Used to identify the gameDB in the GameDBEditor window during play mode.
+
+***GameDB(string name)***
+
+
+> Load (Free version) will take a path to a TextAsset in a Unity Resources folder and load the gameDB from that.  
+> ***(Free version only)***  
+> ***@param string path*** - A path to a TextAsset in a Unity Resources folder.  
+> ***@param bool notify*** - true/false for whether to trigger the OnDBLoaded callback. (defaults to true)   
+> ***@return Exception*** - returns an exception if the gameDB failed to load. null if successful.    
+
+***Exception Load(string path, bool notify = true)***
+
+> Load (Pro version) will take a path to a TextAsset saved as .bytes in a Unity Resources folder and load the gameDB from that.  
+> ***(Pro version only)***  
+> ***@param string path*** - A path to a Binary TextAsset in a Unity Resources folder.  
+> ***@param bool notify*** - true/false for whether to trigger the OnDBLoaded callback. (defaults to true)    
+> ***@param bool binary*** - true/false for whether the gameDB to load is binary serialized. (defaults to false)    
+> ***@param string key*** - A string representing a strong key to use for decryption, it should be the same used to create the binary. gameDB.  
+> (defaults to null, needs to be set if binary == true)  
+> ***@param string salt*** - A string representing a strong salt to use for decryption, it should be the same used to create the binary gameDB.  
+> (defaults to null, needs to be set if binary == true)  
+> ***@return Exception*** - returns an exception if the gameDB failed to load. null if successful.     
+
+***Exception Load(string path, bool notify = true, bool binary = false, string key = null, string salt = null)***
 
 > Import will take json string a load the gameDB from it.  
 > ***@param string jsonData*** - A string in json format.  
-> ***@return bool*** - true/false for whether the gameDB was loaded successfully  
+> ***@param bool notify*** - true/false for whether to trigger the OnDBLoaded callback. (defaults to true)  
+> ***@return bool*** - true/false for whether the gameDB was loaded successfully.  
 
-***bool Import(string jsonData)***
-
-> LoadBinary will take a path to a TextAsset saved as .bytes in a Unity Resources folder and load the gameDB from that.  
-> ***(Pro version only)***  
-> ***@param string path*** - A path to a Binary TextAsset in a Unity Resources folder.  
-> ***@param string key*** - A string representing a strong key to use for decryption, it should be the same used to create the blob.  
-> ***@param string salt*** - A string representing a strong salt to use for decryption, it should be the same used to create the blob.  
-> ***@return bool*** - true/false for whether the gameDB was loaded successfully
-
-***bool LoadBinary(string path, string key, string salt)***
+***bool Import(string jsonData, bool notify = true)***
 
 > ImportFromServer will check the gameDB server for an update to the gameDB and download and load that otherwise it will try to load a cached version of an earlier download gameDB or one packaged with the app. (More info here) TODO  
 > ***(Pro version only)***  
@@ -49,9 +81,11 @@ The GameDB class is the top level class providing access to the data within your
 > ***@param string tag*** - A string representing a tag to identify a particular iteration of a gameDB. Recommended value is a version string for the app or similar.   
 > ***@param string key*** - A string representing a strong key to use for decryption, it should be the same used to create the blob.  
 > ***@param string salt*** - A string representing a strong salt to use for decryption, it should be the same used to create the blob.  
-> ***@param string userID*** - (not in use) A string representing a userID used for A/B testing
+> ***@param string userID*** - (not in use) A string representing a userID used for A/B testing.   
+> ***@param Action<Exception> onImport*** - a callback on import when the process is complete either returning null or an exception if something went wrong.  
+> ***@return RequestUpdater*** - returns a RequestUpdater that is used to pump the update loop for the underlying network connection. will return null if an error occurred before the network connection.
 
-***void ImportFromServer(string serverHost, string downloadHost, string gameDBPath, bool binary, string tag, string key, string salt, string userID)***
+***RequestUpdater ImportFromServer(string serverHost, string downloadHost, string gameDBPath, bool binary, string tag, string key, string salt, string userID, Action<Exception> onImport = null)***
 
 ### Table Class
 A Table class is generated for every table in your gameDB. These generally are name {{TableName}}Table ie. LootTable. The Table class provides accessors for the rows in the table.
