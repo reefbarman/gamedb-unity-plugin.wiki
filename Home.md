@@ -21,19 +21,19 @@ Some examples of usages would be for data relating to things like Loot tables, N
 ## Getting Started
 The GameDB Editor window is opened via navigating to _Window > GameDB_ menu and clicking on Open Editor menu item.
  
-To get started creating and editing a gameDB click on the Create GameDB button. This will ask you to select a location to save your gameDB. When you click OK this will create two files a .json and .schema.json file in the directory chosen (recommended location is within a Resources folder as using Resources.Load is one of the easier ways to access the data).
+To get started creating and editing a gameDB click on the _Create GameDB_ button. This will ask you to select a location to save your gameDB. When you click OK this will create two files a .json and .schema.json file in the directory chosen (recommended location is within a Resources folder as using Resources.Load is one of the easier ways to access the data).
  
 The gameDB will then be loaded and ready to edit.
  
-The first thing to do with your new gameDB is set a Scope Name for the gameDB. This name will be appended to the namespace of the exported C# classes your gameDB creates. For example A scope name of “MyData” would produce the namespace GameDBMyData. This scope name is also used as an identifier for various other things explained in more detail later.
+The first thing to do with your new gameDB is set a Scope Name for the gameDB. This name will be appended to the namespace of the exported C# classes your gameDB creates. For example a scope name of “MyData” would produce the namespace GameDBMyData. This scope name is also used as an identifier for various other things explained in more detail later.
 
-Next you can create tables by entering a Table Name, select a key type and clicking on Create Table. This will create a table below that is collapsed by default. Click on the table name and it will expand to show your table. By default this will be a table with no keys or fields.
+Next you can create tables by entering a _Table Name_, select a key type and clicking on _Create Table_. This will create a table below that is collapsed by default. Click on the table name and it will expand to show your table. By default this will be a table with no keys or fields.
  
-To create a field click on the _Edit Table_ button, then enter a Field Name under the Modify Schema section. Select a data Type, check the tick-box for whether you would like it to be an array of data and then click Create Field.
+To create a field click on the _Edit Table_ button, then enter a _Field Name_ under the _Modify Schema_ section. Select a data Type, check the tick-box for whether you would like it to be an array of data and then click _Create Field_.
  
 This will then add a field to your table that can be removed with the [x] button (only visible after clicking _Edit Table_) if required.
  
-To add some data enter a Key in the field at the top of the table then click Create Key. This will create a entry in the table below where you can now enter data for each of your fields.
+To add some data enter a Key in the field at the top of the table then click _Create Key_. This will create a entry in the table below where you can now enter data for each of your fields.
  
 Once you are happy with the data you have entered you can save the gameDB by clicking on _Save GameDB_, this will serialise out the data and the schema to the location selected earlier.
  
@@ -83,7 +83,7 @@ An example of accessing data:
     };
 
 ## Editing in-game
-The gameDB can be edited while in game and hot-reloaded so you can balance while playing the game. If you have the GameDB Editor window opened when you are playing the game you can load one of the gameDBs you have loaded in the game by selecting the gameDB by its name in the _Runtime GameDB_ dropdown, then selecting the base gameDB it was loaded from in the _Base GameD_B dropdown then clicking _Load GameDB_. 
+The gameDB can be edited while in game and hot-reloaded so you can balance while playing the game. If you have the GameDB Editor window opened when you are playing the game you can load one of the gameDBs you have loaded in the game by selecting the gameDB by its name in the _Runtime GameDB_ dropdown, then selecting the base gameDB it was loaded from in the _Base GameDB_ dropdown then clicking _Load GameDB_. 
  
 This will load the gameDB that is in memory in the game and allow you to edit it and then cause the data to reload in-game by clicking the _Reload In-Game_ button. This will cause the OnDBLoaded event to be triggered on the gameDB in the game and when this happens your game code can react to the change in anyway it likes (see advanced topics for working with hot reloading).
  
@@ -96,6 +96,10 @@ Currently the GameDB plugin supports the following data types:
 * Int32
 * Float
 * Bool
+* UnityEngine.Color
+* UnityEngine.Vector2
+* UnityEngine.Vector3
+* UnityEngine.Vector4
 * Prefabs
     - Prefabs can be imported from the project and when settings data a drop down of imported prefabs will be available.
     - Prefabs must be imported from a resources folder as they are loaded via Resource.Load when accessed in game.
