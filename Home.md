@@ -1,5 +1,15 @@
 # User Guide
 
+* [Overview](overview)
+* [Getting Started](getting-started)
+* [Editing in-game](editing-in-game)
+* [Data Types](data-types)
+* [Advanced Usage](advanced-usage)
+    - [Add an existing gameDB](add-an-existing-gamedb)
+    - [Importing Prefabs](importing-prefabs)
+    - [Hot Reloading](hot-reloading)
+    - [Settings](settings)
+
 ## Overview
 GameDB is a Unity Plugin that provides an easy to use and powerful game and meta data editor. With this asset your scripts no longer have to use hard-coded references and instead can refer to your database for lists of values, files, prefabs, and other data types. GameDB is designed to produce JSON and associated classes to load and access this data easily within a game. It supports many data types, relationships between tables and hot-reloading to make working with game data easy and intuitive.
 
