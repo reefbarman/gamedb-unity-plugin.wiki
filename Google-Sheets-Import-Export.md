@@ -1,4 +1,3 @@
-# Google Sheets Import/Export
 (Pro version only)
 
 ## Overview
