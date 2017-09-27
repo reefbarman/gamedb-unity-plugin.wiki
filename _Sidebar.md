@@ -1,10 +1,4 @@
 ## Table of Contents
-* [Overview](overview)
-* [Getting Started](getting-started)
-* [Editing in-game](editing-in-game)
-* [Data Types](data-types)
-* [Advanced Usage](advanced-usage)
-    - [Add an existing gameDB](add-an-existing-gamedb)
-    - [Importing Prefabs](importing-prefabs)
-    - [Hot Reloading](hot-reloading)
-    - [Settings](settings)
+* [Home](home)
+* [API Reference](API-Reference)
+* [Google Sheets Import/Export](Google-Sheets-Import-Export)
