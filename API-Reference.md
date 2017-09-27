@@ -1,4 +1,4 @@
-# WIP: API Reference
+# API Reference
 
 * [Generated Classes](#generated-classes)
     - [GameDB](#gamedb-class)
