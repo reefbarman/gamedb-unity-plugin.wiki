@@ -99,10 +99,14 @@ Currently the GameDB plugin supports the following data types:
 * UnityEngine.Vector2
 * UnityEngine.Vector3
 * UnityEngine.Vector4
-* Prefabs
+* Prefabs (Version 1.2.0 and lower) 
     - Prefabs can be imported from the project and when settings data a drop down of imported prefabs will be available.
     - Prefabs must be imported from a resources folder as they are loaded via Resource.Load when accessed in game.
-    - There are two accessors added into the generated Row class for each prefab field; one returning the path of the prefab and another returning the UnityEngine.Object representing the prefab.
+    - There are two accessors added into the generated Row class for each prefab field; one returning the path of the prefab and another returning the UnityEngine.Object representing the prefab.  
+* UnityEngine.Object ( Version 1.3.0 and higher (Pro only currently) )
+    - Supports the loading of any unity asset from the Resources folder ie Textures, Audio, Prefabs etc
+    - UnityEngine.Objects must be imported from a resources folder as they are loaded via Resource.Load when accessed in game.
+    - There are two accessors added into the generated Row class for each unityObject field; one returning the path of the UnityEngine.Object and another returning the UnityEngine.Object representing the unityObject.  
 * Enums (Pro version only)
     - Enums are imported from game code and can be selected as a type. Then when setting data for the field a drop down is given of the enum members that can be selected.
 * Table References (Pro version only)
